@@ -1,0 +1,35 @@
+- id: Search
+  translation: بحث
+
+- id: Edit this page
+  translation: تعديل هذه الصفحة
+
+- id: Last modified by
+  translation: آخر تعديل بواسطة
+
+- id: Menu
+  translation: القائمة
+
+- id: Table of Contents
+  translation: جدول المحتويات
+
+- id: Link
+  translation: رابط
+
+- id: Breadcrumbs
+  translation: مسار التنقل
+
+- id: Thumbnail
+  translation: صورة مصغّرة
+
+- id: Logo
+  translation: الشعار
+
+- id: Categories
+  translation: التصنيفات
+
+- id: Tags
+  translation: الوسوم
+
+- id: bookSearchConfig
+  translation: '{}'
