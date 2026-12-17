@@ -74,7 +74,7 @@
   function search() {
     results.replaceChildren();
 
-    if (!input.value) {
+    if (!input.value || !window.bookSearchIndex || input.required) {
       return;
     }
 
