@@ -1,4 +1,5 @@
-{{- $path := .File.Filename | strings.TrimPrefix hugo.WorkingDir | strings.TrimPrefix .File.FileInfo.Meta.Module.Dir -}}
+{{/* Modules support is dropped until we figure out how to get path properly */}}
+{{- $path := .File.Filename | strings.TrimPrefix hugo.WorkingDir -}}
 {{- return (partial "docs/text/template" (dict "Template" .Site.Params.BookEditLink "Context" (dict
   "Site" .Site
   "Page" .Page
