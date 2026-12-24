@@ -76,23 +76,20 @@ Override any of them in `assets/styles/custom.css`. To adjust the current theme 
 
 ## Layout and Content Width
 
-On a standard desktop page, these CSS variables set two different limits:
+On standard documentation pages:
 
-- `--layout-max-width` (default `90rem`) limits the entire layout (`.book-container`),
-  including the menu and table of contents when shown.
-- `--content-max-width` (default `50rem`) limits only the main content column (`.book-page`).
+| Variable              | Default | Controls |
+| ---                   | ---     | --- |
+| `--layout-max-width`  | `90rem` | Overall layout (`.book-container`), including the menu and table of contents |
+| `--content-max-width` | `50rem` | Reading column (`.book-page`) |
 
-If you previously used `.container { max-width: 95%; }` in `assets/_custom.scss`,
-set the layout variable in your site's `assets/styles/custom.css` instead:
+To migrate `.container { max-width: 95%; }` from `assets/_custom.scss`:
 
 ```css {filename="assets/styles/custom.css"}
 :root {
   --layout-max-width: 95%;
 }
 ```
-
-This sets the outer limit without changing the content column's limit. To
-change only the content column, override `--content-max-width` instead.
 
 ## File overrides
 
