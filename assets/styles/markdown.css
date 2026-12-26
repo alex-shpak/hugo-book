@@ -219,7 +219,7 @@
       }
     }
 
-    &[open] summary {
+    &[open] > summary {
       margin-bottom: 0;
 
       &::before {
