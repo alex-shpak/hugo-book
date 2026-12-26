@@ -74,6 +74,23 @@ Override any of them in `assets/styles/custom.css`. To adjust the current theme 
 }
 ```
 
+## Layout and Content Width
+
+On standard documentation pages:
+
+| Variable              | Default | Controls |
+| ---                   | ---     | --- |
+| `--layout-max-width`  | `90rem` | Overall layout (`.book-container`), including the menu and table of contents |
+| `--content-max-width` | `50rem` | Reading column (`.book-page`) |
+
+To migrate `.container { max-width: 95%; }` from `assets/_custom.scss`:
+
+```css {filename="assets/styles/custom.css"}
+:root {
+  --layout-max-width: 95%;
+}
+```
+
 ## File overrides
 
 Hugo's [lookup order](https://gohugo.io/templates/lookup-order/) lets you override any theme file by creating the same file in your project:
