@@ -3,9 +3,22 @@
   {{- $destination = partial "docs/links/portable-image" . -}}
 {{- end -}}
 {{- if and .IsBlock .Title -}}
-<figure {{ partial "docs/html-attrs" .Attributes | safeHTMLAttr }}>
+{{- $attributes := .Attributes -}}
+{{- $number := 0 -}}
+{{- if .Page.Param "BookFigureNumbers" | default false -}}
+  {{- $id := .Attributes.id | default (printf "fig-%s" (path.BaseName .Destination | anchorize)) -}}
+  {{- $figures := .Page.Store.Get "bookFigures" | default dict -}}
+  {{- $figure := index $figures $id | default (dict "number" (add (len $figures) 1) "ordinal" .Ordinal) -}}
+  {{- if ne $figure.ordinal .Ordinal -}}
+    {{- errorf "%s: Figure '%s' is used twice, set another id in the attributes of the image" .Page $id -}}
+  {{- end -}}
+  {{- .Page.Store.SetInMap "bookFigures" $id $figure -}}
+  {{- $number = $figure.number -}}
+  {{- $attributes = merge $attributes (dict "id" $id) -}}
+{{- end -}}
+<figure {{ partial "docs/html-attrs" $attributes | safeHTMLAttr }}>
   <img src="{{ $destination | safeURL }}" alt="{{ .Text }}" />
-  <figcaption>{{ .Page.RenderString .Title }}</figcaption>
+  <figcaption>{{ with $number }}{{ partial "docs/text/i18n" "Figure" }} {{ . }}: {{ end }}{{ .Page.RenderString .Title }}</figcaption>
 </figure>
 {{- else -}}
 <img src="{{ $destination | safeURL }}" alt="{{ .Text }}" {{ with .Title }}title="{{ . }}"{{ end }}{{ with .Attributes }} {{ partial "docs/html-attrs" . | safeHTMLAttr }}{{ end }}/>

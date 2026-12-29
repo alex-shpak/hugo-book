@@ -16,6 +16,9 @@
 - id: Link
   translation: Link
 
+- id: Figure
+  translation: Figure
+
 - id: Breadcrumbs
   translation: Breadcrumbs
 
