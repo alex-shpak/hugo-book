@@ -2,5 +2,12 @@
 {{- if .Page.Site.Params.BookPortableLinks -}}
   {{- $destination = partial "docs/links/portable-image" . -}}
 {{- end -}}
-<img src="{{ $destination | safeURL }}" alt="{{ .Text }}" {{ with .Title }}title="{{ . }}"{{ end }}/>
+{{- if and .IsBlock .Title -}}
+<figure {{ partial "docs/html-attrs" .Attributes | safeHTMLAttr }}>
+  <img src="{{ $destination | safeURL }}" alt="{{ .Text }}" />
+  <figcaption>{{ .Page.RenderString .Title }}</figcaption>
+</figure>
+{{- else -}}
+<img src="{{ $destination | safeURL }}" alt="{{ .Text }}" {{ with .Title }}title="{{ . }}"{{ end }}{{ with .Attributes }} {{ partial "docs/html-attrs" . | safeHTMLAttr }}{{ end }}/>
+{{- end -}}
 {{- /**/ -}}

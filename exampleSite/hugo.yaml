@@ -30,6 +30,8 @@ markup:
     renderer:
       unsafe: true
     parser:
+      # Needed for images with a caption
+      wrapStandAloneImageWithinParagraph: false
       attribute:
         block: true
         title: true

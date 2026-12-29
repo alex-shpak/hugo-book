@@ -131,6 +131,15 @@ The `unsafe` option is **required** for Mermaid and KaTeX shortcodes to render c
   unsafe = true
 ```
 
+### Image Captions
+
+Hugo wraps images into a paragraph by default. Turn this off to display the title of an image as [caption](/docs/content/figures/)
+
+```toml {filename=hugo.toml}
+[markup.goldmark.parser]
+  wrapStandAloneImageWithinParagraph = false
+```
+
 ### Table of Contents
 
 Control the heading levels included in the table of contents

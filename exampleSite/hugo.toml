@@ -31,6 +31,8 @@ enableGitInfo = true
   unsafe = true
 
 [markup.goldmark.parser]
+  # Needed for images with a caption
+  wrapStandAloneImageWithinParagraph = false
   [markup.goldmark.parser.attribute]
     block = true
     title = true
