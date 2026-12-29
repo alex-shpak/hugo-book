@@ -21,7 +21,7 @@ Enhanced image display with click-to-expand behavior.
 : Alternate text for accessibility.
 
 `title`
-: Caption displayed below the image.
+: Tooltip of the image. For a caption below an image see [Figures](/docs/content/figures/).
 
 `width`
 : Set image width, height is calculated automatically

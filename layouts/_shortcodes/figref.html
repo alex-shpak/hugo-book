@@ -1,0 +1,11 @@
+{{- $id := .Get 0 -}}
+{{- $figures := .Page.Store.Get "bookFigures" | default dict -}}
+{{- if not (isset $figures $id) -}}
+  {{- $id = printf "fig-%s" ($id | anchorize) -}}
+{{- end -}}
+{{- with index $figures $id -}}
+<a href="#{{ $id }}">{{ partial "docs/text/i18n" "Figure" }} {{ .number }}</a>
+{{- else -}}
+  {{- errorf "Figure '%s' not found, turn on BookFigureNumbers and use figref outside of other shortcodes: %s" (.Get 0) .Position -}}
+{{- end -}}
+{{- /* remove whitespaces */ -}}

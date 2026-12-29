@@ -28,6 +28,10 @@ BookBreadcrumbs = true
 # You can also specify this parameter per page in front matter.
 BookPageLinks = true
 
+# (Optional, default false) Numbers the figures of a page and lets the figref shortcode refer to them.
+# You can also specify this parameter per page in front matter.
+BookFigureNumbers = true
+
 # (Optional, default none) Set the path to a logo for the book.
 # If the logo is /static/logo.png then the path would be logo.png
 # BookLogo = 'favicon.svg'
@@ -129,6 +133,15 @@ The `unsafe` option is **required** for Mermaid and KaTeX shortcodes to render c
 ```toml {filename=hugo.toml}
 [markup.goldmark.renderer]
   unsafe = true
+```
+
+### Image Captions
+
+Hugo wraps images into a paragraph by default. Turn this off to display the title of an image as [caption](/docs/content/figures/)
+
+```toml {filename=hugo.toml}
+[markup.goldmark.parser]
+  wrapStandAloneImageWithinParagraph = false
 ```
 
 ### Table of Contents

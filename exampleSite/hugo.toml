@@ -31,6 +31,8 @@ enableGitInfo = true
   unsafe = true
 
 [markup.goldmark.parser]
+  # Needed for images with a caption
+  wrapStandAloneImageWithinParagraph = false
   [markup.goldmark.parser.attribute]
     block = true
     title = true
@@ -107,6 +109,10 @@ enableGitInfo = true
   # (Optional, default false) Enableds incoming and outgoing links display next to table of contents on a page
   # You can also specify this parameter per page in front matter.
   BookPageLinks = true
+
+  # (Optional, default false) Numbers the figures of a page and lets the figref shortcode refer to them.
+  # You can also specify this parameter per page in front matter.
+  BookFigureNumbers = false
 
   # (Optional, default none) Set the path to a logo for the book.
   # If the logo is /static/logo.png then the path would be logo.png

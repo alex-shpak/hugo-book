@@ -7,5 +7,8 @@
 - id: Last modified by
   translation: Zuletzt geändert von
 
+- id: Figure
+  translation: Abbildung
+
 - id: bookSearchConfig
   translation: '{}'
