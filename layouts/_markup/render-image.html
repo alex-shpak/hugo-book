@@ -7,9 +7,10 @@
 {{- $number := 0 -}}
 {{- if .Page.Param "BookFigureNumbers" | default false -}}
   {{- $id := .Attributes.id | default (printf "fig-%s" (path.BaseName .Destination | anchorize)) -}}
+  {{- $image := printf "%d %s %s" .Ordinal .Destination .Title -}}
   {{- $figures := .Page.Store.Get "bookFigures" | default dict -}}
-  {{- $figure := index $figures $id | default (dict "number" (add (len $figures) 1) "ordinal" .Ordinal) -}}
-  {{- if ne $figure.ordinal .Ordinal -}}
+  {{- $figure := index $figures $id | default (dict "number" (add (len $figures) 1) "image" $image) -}}
+  {{- if ne $figure.image $image -}}
     {{- errorf "%s: Figure '%s' is used twice, set another id in the attributes of the image" .Page $id -}}
   {{- end -}}
   {{- .Page.Store.SetInMap "bookFigures" $id $figure -}}

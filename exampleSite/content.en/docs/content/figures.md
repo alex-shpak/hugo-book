@@ -51,7 +51,10 @@ Use the `figref` shortcode to refer to a figure on the same page by the file nam
 - The numbers start at 1 on every page.
 - A reference can stand before its figure. The build fails if the page has no such figure.
 - Images with the same file name need different ids. Set one in the attributes, like `{#my-figure}`, and refer to it with `{{</* figref "my-figure" */>}}`.
-- Shortcodes called with `{{</* shortcode */>}}` render their content after the page. Figures inside of them get the last numbers, and only references after the shortcode find them.
+
+> [!NOTE]
+> Hugo renders shortcodes separately from the page. Use `figref` only outside of other shortcodes.
+> Figures inside of nested shortcodes, like tabs, are not numbered in reading order, and references to them have to stand after the shortcode.
 
 ## Example
 

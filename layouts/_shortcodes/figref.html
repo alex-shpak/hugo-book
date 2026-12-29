@@ -6,6 +6,6 @@
 {{- with index $figures $id -}}
 <a href="#{{ $id }}">{{ partial "docs/text/i18n" "Figure" }} {{ .number }}</a>
 {{- else -}}
-  {{- errorf "Figure '%s' not found, check BookFigureNumbers theme parameter: %s" (.Get 0) .Position -}}
+  {{- errorf "Figure '%s' not found, turn on BookFigureNumbers and use figref outside of other shortcodes: %s" (.Get 0) .Position -}}
 {{- end -}}
 {{- /* remove whitespaces */ -}}
