@@ -7,5 +7,29 @@
 - id: Last modified by
   translation: Dernière modification par
 
+- id: Menu
+  translation: Menu
+
+- id: Table of Contents
+  translation: Table des matières
+
+- id: Link
+  translation: Lien
+
+- id: Breadcrumbs
+  translation: Fil d'Ariane
+
+- id: Thumbnail
+  translation: Vignette
+
+- id: Logo
+  translation: Logo
+
+- id: Categories
+  translation: Catégories
+
+- id: Tags
+  translation: Étiquettes
+
 - id: bookSearchConfig
   translation: '{}'
