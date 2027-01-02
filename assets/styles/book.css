@@ -375,6 +375,10 @@ body[dir="rtl"] .book-menu {
   .book-page {
     max-width: initial;
     margin: 0;
+
+    &:last-child {
+      margin-inline-end: 0;
+    }
   }
 
   .book-menu {
